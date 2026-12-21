@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101812">
+  <title>Kampanya Yönetimi | Irmak Pide Plus</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #101812;
+      --panel: #18251d;
+      --green-light: #a7d6a5;
+      --cream: #f5f0e5;
+      --muted: #b6c0b7;
+      --orange: #f2a64a;
+      --line: rgba(245, 240, 229, .14);
+      --danger: #ff9a87;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 36px 16px;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    main { width: min(760px, 100%); margin: 0 auto; }
+    a { color: var(--green-light); }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 6vw, 42px); letter-spacing: -.04em; }
+    h2 { margin: 0 0 16px; font-size: 22px; }
+    .intro { margin: 0 0 24px; color: var(--muted); }
+    .panel {
+      margin-top: 20px;
+      padding: clamp(18px, 4vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+    .field { display: grid; gap: 6px; margin-bottom: 16px; }
+    label { font-size: 14px; font-weight: 700; }
+    input, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #536257;
+      border-radius: 9px;
+      background: #101812;
+      color: var(--cream);
+      font: inherit;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: var(--green-light); }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      min-height: 42px;
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #20170d;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button.secondary { border: 1px solid var(--line); background: transparent; color: var(--cream); }
+    button.danger { border: 1px solid rgba(255,154,135,.5); background: transparent; color: var(--danger); }
+    button:disabled { cursor: wait; opacity: .6; }
+    .message { min-height: 24px; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+    .message[data-type="error"] { color: var(--danger); }
+    .message[data-type="success"] { color: var(--green-light); }
+    .campaign-item { padding: 16px 0; border-top: 1px solid var(--line); }
+    .campaign-item h3 { margin: 0 0 3px; font-size: 17px; }
+    .campaign-item p { margin: 3px 0; color: var(--muted); font-size: 14px; white-space: pre-line; }
+    .campaign-item .state { color: var(--green-light); font-weight: 700; }
+    .campaign-item .state.draft { color: var(--orange); }
+    .campaign-item .actions { margin-top: 10px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="index.html">← Siteye dön</a>
+    <h1>Kampanya Yönetimi</h1>
+    <p class="intro">Kampanya ekle, düzenle, yayına al veya yayından kaldır.</p>
+
+    <section class="panel" id="login-panel">
+      <h2>Yönetici girişi</h2>
+      <form id="login-form">
+        <div class="field">
+          <label for="email">E-posta</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Şifre</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button id="login-button" type="submit">Giriş yap</button>
+      </form>
+      <p class="message" id="login-message" role="status"></p>
+    </section>
+
+    <section id="admin-panel" hidden>
+      <div class="panel">
+        <div class="actions" style="justify-content:space-between;align-items:center">
+          <h2 id="form-heading">Yeni kampanya</h2>
+          <button class="secondary" id="logout-button" type="button">Çıkış yap</button>
+        </div>
+        <form id="campaign-form">
+          <div class="field">
+            <label for="title">Kampanya adı</label>
+            <input id="title" name="title" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="offer">Öne çıkan teklif</label>
+            <input id="offer" name="offer" maxlength="120" placeholder="Örn. 2 pide alana ayran ikram" required>
+          </div>
+          <div class="field">
+            <label for="description">Açıklama</label>
+            <textarea id="description" name="description" maxlength="1000"></textarea>
+          </div>
+          <div class="field">
+            <label for="starts-at">Başlangıç tarihi</label>
+            <input id="starts-at" name="starts-at" type="date" required>
+          </div>
+          <div class="field">
+            <label for="ends-at">Bitiş tarihi (isteğe bağlı)</label>
+            <input id="ends-at" name="ends-at" type="date">
+          </div>
+          <label class="checkbox-row">
+            <input id="is-published" name="is-published" type="checkbox" checked>
+            Hemen yayımla
+          </label>
+          <div class="actions">
+            <button id="save-button" type="submit">Kaydet</button>
+            <button class="secondary" id="cancel-edit-button" type="button" hidden>Vazgeç</button>
+          </div>
+          <p class="message" id="form-message" role="status"></p>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Kampanyalar</h2>
+        <p class="message" id="list-message" role="status">Kampanyalar yükleniyor...</p>
+        <div id="campaign-items"></div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

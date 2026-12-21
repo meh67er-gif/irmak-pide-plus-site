@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101812">
+  <meta name="description" content="Irmak Pide Plus - Tokat Merkez'de pide ve ızgara lezzetleri.">
+  <title>Irmak Pide Plus | Tokat</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #101812;
+      --panel: #18251d;
+      --green: #214f38;
+      --green-light: #a7d6a5;
+      --cream: #f5f0e5;
+      --muted: #b6c0b7;
+      --orange: #f2a64a;
+      --line: rgba(245, 240, 229, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 24, 18, .94);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      line-height: 1.05;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--green);
+      color: var(--green-light);
+      font-size: 23px;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 5px;
+      color: var(--green-light);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover,
+    .text-link:hover {
+      color: var(--green-light);
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #20170d;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .button.secondary {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--cream);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 94px 0 86px;
+      background:
+        radial-gradient(ellipse at 78% 45%, rgba(52, 103, 65, .42), transparent 35%),
+        linear-gradient(120deg, #101812 38%, #17271c 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -100px;
+      bottom: -240px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(167, 214, 165, .13);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 45px rgba(167, 214, 165, .025), 0 0 0 90px rgba(167, 214, 165, .025);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 17px;
+      color: var(--green-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 25px;
+      height: 2px;
+      background: var(--orange);
+      content: "";
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 20px;
+      font-size: clamp(42px, 6.4vw, 76px);
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+
+    h1 span {
+      color: var(--green-light);
+    }
+
+    .hero-copy {
+      max-width: 500px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .food-art {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 430px;
+      display: block;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .38);
+    }
+
+    .floating-note {
+      position: absolute;
+      right: 0;
+      bottom: 34px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #18251d;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .floating-note span {
+      display: block;
+      color: var(--green-light);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .quick-info {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #141e17;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .info-item:first-child {
+      padding-left: 0;
+    }
+
+    .info-item:last-child {
+      border-right: 0;
+    }
+
+    .info-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(167, 214, 165, .1);
+      font-size: 19px;
+    }
+
+    .info-item strong,
+    .info-item small {
+      display: block;
+    }
+
+    .info-item strong {
+      font-size: 14px;
+    }
+
+    .info-item small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    section.content {
+      padding: 86px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 7px;
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -.05em;
+      line-height: 1.1;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .menu-categories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .menu-category {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+
+    .menu-category h3 {
+      margin: 0 0 10px;
+      color: var(--green-light);
+      font-size: 19px;
+    }
+
+    .menu-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .menu-row:last-child {
+      border-bottom: 0;
+    }
+
+    .menu-row strong {
+      flex: 0 0 auto;
+      color: var(--green-light);
+      white-space: nowrap;
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .campaign-card {
+      padding: 22px;
+      border: 1px solid rgba(242, 166, 74, .4);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1d3023, #18251d);
+    }
+
+    .campaign-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .campaign-offer {
+      margin-bottom: 8px;
+      color: var(--orange);
+      font-size: 17px;
+      font-weight: 850;
+    }
+
+    .campaign-description,
+    .campaign-dates,
+    .campaign-status {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .campaign-description {
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .campaign-dates {
+      margin-bottom: 0;
+    }
+
+    .sample-note {
+      margin: 15px 0 0;
+      color: #8e9b90;
+      font-size: 12px;
+    }
+
+    .visit {
+      padding: 0 0 86px;
+    }
+
+    .visit-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--panel);
+    }
+
+    .visit-copy {
+      padding: clamp(26px, 5vw, 52px);
+    }
+
+    .visit-copy h2 {
+      margin-bottom: 12px;
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -.05em;
+      line-height: 1.1;
+    }
+
+    .visit-copy p {
+      color: var(--muted);
+    }
+
+    .visit-map {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(rgba(16, 24, 18, .48), rgba(16, 24, 18, .68)),
+        repeating-linear-gradient(45deg, #294332 0 2px, #203627 2px 38px);
+      text-align: center;
+    }
+
+    .map-pin {
+      margin-bottom: 8px;
+      font-size: 42px;
+    }
+
+    .visit-map strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .visit-map span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        min-height: 68px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        font-size: 13px;
+      }
+
+      .nav .button {
+        display: none;
+      }
+
+      .hero {
+        padding: 64px 0 40px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .hero-copy {
+        font-size: 16px;
+      }
+
+      .food-art {
+        min-height: 300px;
+      }
+
+      .floating-note {
+        right: 4px;
+        bottom: 18px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+        padding: 8px 0;
+      }
+
+      .info-item,
+      .info-item:first-child {
+        padding: 12px 0;
+        border-right: 0;
+      }
+
+      section.content {
+        padding: 64px 0;
+      }
+
+      .menu-categories {
+        grid-template-columns: 1fr;
+      }
+
+      .visit-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .footer-row {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#anasayfa" aria-label="Irmak Pide Plus ana sayfa">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>IRMAK PİDE PLUS<small>Kadir Şef</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#kampanyalar">Kampanyalar</a>
+        <a href="#menu">Menü</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="button" href="tel:+903562221160">☎ Sipariş ver</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Tokat Merkez'de, sıcacık</p>
+          <h1>Tokat'ın pide<br><span>kokan adresi.</span></h1>
+          <p class="hero-copy">Taş fırından çıkan nefis pideler, özenle hazırlanan ızgaralar ve sofranıza yakışan lezzetler Irmak Pide Plus'ta.</p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">Menüyü keşfet <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#iletisim">Bizi ziyaret et</a>
+          </div>
+        </div>
+        <div class="food-art">
+          <img class="hero-image" src="pide.jpeg" alt="Karışık malzemeli, fırından yeni çıkmış pide" fetchpriority="high">
+          <div class="floating-note">🔥 Fırından taptaze<span>Her gün özenle hazırlanır</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-info" aria-label="Restoran bilgileri">
+      <div class="wrap info-grid">
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">📍</span>
+          <span><strong>Merkez / Tokat</strong><small>Dedeman Otel karşısı, Karşıyaka Merkez Camii yanı</small></span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">🕒</span>
+          <span><strong>Her gün 09:00–22:00</strong><small>Çalışma saatleri</small></span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">🥘</span>
+          <span><strong>Pide &amp; ızgara</strong><small>Özenle, taptaze</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="kampanyalar">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Fırsatları kaçırma</p>
+            <h2>Güncel Kampanyalar</h2>
+            <p>Irmak Pide Plus'taki fırsatlar</p>
+          </div>
+        </div>
+        <p class="campaign-status" id="campaign-status" role="status">Kampanyalar yükleniyor...</p>
+        <div class="campaign-grid" id="campaign-list"></div>
+      </div>
+    </section>
+
+    <section class="content" id="menu">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Irmak Pide Plus</p>
+            <h2>Menümüz</h2>
+            <p>Ürünler ve fiyatları</p>
+          </div>
+        </div>
+        <div class="menu-categories">
+          <section class="menu-category">
+            <h3>Pide ve lahmacun</h3>
+            <ul class="menu-list">
+              <li class="menu-row"><span>Kıymalı Pide</span><strong>₺400</strong></li>
+              <li class="menu-row"><span>Kıymalı Kaşarlı</span><strong>₺430</strong></li>
+              <li class="menu-row"><span>Kıymalı Mantarlı Kaşarlı</span><strong>₺450</strong></li>
+              <li class="menu-row"><span>Atom Pide (karışık)</span><strong>₺550</strong></li>
+              <li class="menu-row"><span>Bafra Pidesi</span><strong>₺500</strong></li>
+              <li class="menu-row"><span>Bıçak Arası Pide</span><strong>₺540</strong></li>
+              <li class="menu-row"><span>Kavurmalı Kaşarlı</span><strong>₺550</strong></li>
+              <li class="menu-row"><span>Kasap Pide</span><strong>₺500</strong></li>
+              <li class="menu-row"><span>Pastırmalı Kaşarlı</span><strong>₺550</strong></li>
+              <li class="menu-row"><span>Mantarlı Kaşarlı</span><strong>₺400</strong></li>
+              <li class="menu-row"><span>Etli Ekmek</span><strong>₺400</strong></li>
+              <li class="menu-row"><span>Kuşbaşılı</span><strong>₺450</strong></li>
+              <li class="menu-row"><span>Kuşbaşılı Kaşarlı</span><strong>₺500</strong></li>
+              <li class="menu-row"><span>Kuşbaşılı Mantarlı Kaşarlı</span><strong>₺550</strong></li>
+              <li class="menu-row"><span>Sucuklu Kaşarlı</span><strong>₺500</strong></li>
+              <li class="menu-row"><span>Sucuklu Sebzeli</span><strong>₺500</strong></li>
+              <li class="menu-row"><span>Sucuklu Mantarlı Kaşarlı</span><strong>₺550</strong></li>
+              <li class="menu-row"><span>Dönerli Pide</span><strong>Belirsiz</strong></li>
+              <li class="menu-row"><span>Üç Peynirli Pide</span><strong>Belirsiz</strong></li>
+              <li class="menu-row"><span>Çökelikli</span><strong>₺350</strong></li>
+              <li class="menu-row"><span>Çökelikli Kaşarlı</span><strong>₺370</strong></li>
+              <li class="menu-row"><span>Çökelikli Sebzeli</span><strong>₺380</strong></li>
+              <li class="menu-row"><span>Çökelikli Mantarlı Kaşarlı</span><strong>₺390</strong></li>
+              <li class="menu-row"><span>Patatesli Pide</span><strong>₺350</strong></li>
+              <li class="menu-row"><span>Patatesli Kaşarlı</span><strong>₺370</strong></li>
+              <li class="menu-row"><span>Patatesli Kıymalı Kaşarlı</span><strong>₺400</strong></li>
+              <li class="menu-row"><span>Patatesli Mantarlı Kaşarlı</span><strong>₺390</strong></li>
+              <li class="menu-row"><span>Sade Mantarlı Kaşarlı</span><strong>₺420</strong></li>
+              <li class="menu-row"><span>Lahmacun (porsiyon)</span><strong>₺360</strong></li>
+              <li class="menu-row"><span>Plus Lahmacun</span><strong>₺400</strong></li>
+              <li class="menu-row"><span>Kasap Lahmacun</span><strong>₺400</strong></li>
+              <li class="menu-row"><span>Kaşarlı Pide</span><strong>₺400</strong></li>
+            </ul>
+          </section>
+          <section class="menu-category">
+            <h3>Izgaralar</h3>
+            <ul class="menu-list">
+              <li class="menu-row"><span>Irmak Plus Special</span><strong>₺1.500</strong></li>
+              <li class="menu-row"><span>Alinazik</span><strong>₺700</strong></li>
+              <li class="menu-row"><span>Adana Kebap</span><strong>₺600</strong></li>
+              <li class="menu-row"><span>Urfa Kebap</span><strong>₺600</strong></li>
+              <li class="menu-row"><span>Kuzu Pirzola</span><strong>₺1.000</strong></li>
+              <li class="menu-row"><span>Kuzu Şiş</span><strong>Belirsiz</strong></li>
+              <li class="menu-row"><span>Biftek</span><strong>₺800</strong></li>
+              <li class="menu-row"><span>Ciğer Şiş (8 şiş)</span><strong>₺750</strong></li>
+              <li class="menu-row"><span>Döner Porsiyon</span><strong>Belirsiz</strong></li>
+              <li class="menu-row"><span>İskender Porsiyon</span><strong>Belirsiz</strong></li>
+              <li class="menu-row"><span>Tavuk Şiş</span><strong>₺250</strong></li>
+              <li class="menu-row"><span>Kanat Izgara</span><strong>₺250</strong></li>
+              <li class="menu-row"><span>Tavuk Pirzola</span><strong>₺250</strong></li>
+              <li class="menu-row"><span>Beyti Kebap</span><strong>₺700</strong></li>
+              <li class="menu-row"><span>Yoğurtlu Kebap</span><strong>₺700</strong></li>
+              <li class="menu-row"><span>Irmak Köfte Special</span><strong>Belirsiz</strong></li>
+              <li class="menu-row"><span>Sivas Köftesi</span><strong>₺650</strong></li>
+              <li class="menu-row"><span>Tokat Yöresel Sucuk</span><strong>Belirsiz</strong></li>
+            </ul>
+          </section>
+          <section class="menu-category">
+            <h3>Tokat kebabı</h3>
+            <ul class="menu-list">
+              <li class="menu-row"><span>Tokat Kebabı (kg)</span><strong>₺5.000</strong></li>
+              <li class="menu-row"><span>Tokat Kebabı (porsiyon)</span><strong>₺1.250</strong></li>
+              <li class="menu-row"><span>Pirzolalı Tokat Kebabı (kg)</span><strong>₺6.000</strong></li>
+              <li class="menu-row"><span>Pirzolalı Tokat Kebabı (porsiyon)</span><strong>₺1.500</strong></li>
+            </ul>
+          </section>
+          <section class="menu-category">
+            <h3>Tava yemekleri</h3>
+            <ul class="menu-list">
+              <li class="menu-row"><span>Saç Kavurma</span><strong>₺750</strong></li>
+              <li class="menu-row"><span>Kiremitte Et Sote</span><strong>₺750</strong></li>
+              <li class="menu-row"><span>Kiremitte Tavuk Sote</span><strong>Belirsiz</strong></li>
+            </ul>
+          </section>
+          <section class="menu-category">
+            <h3>Kahvaltı</h3>
+            <ul class="menu-list">
+              <li class="menu-row"><span>Irmak Plus Kahvaltı (2 kişilik, hafta sonu)</span><strong>₺2.000</strong></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="hakkimizda">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Bizim mutfak</p>
+            <h2>İyi yemek, güzel bir sofrayla başlar.</h2>
+          </div>
+        </div>
+        <p class="hero-copy">Irmak Pide Plus'ta pide ve ızgaralarımızı taze malzemelerle, özenle hazırlıyoruz. Ailenizle, arkadaşlarınızla ya da kısa bir öğle molasında; lezzetli bir sofra için sizi bekliyoruz.</p>
+      </div>
+    </section>
+
+    <section class="visit" id="iletisim">
+      <div class="wrap visit-card">
+        <div class="visit-copy">
+          <p class="eyebrow">Yolunuzu bekliyoruz</p>
+          <h2>Bir pide molasına ne dersin?</h2>
+          <p>Adres: Dedeman Otel karşısı, Karşıyaka Merkez Camii yanı, Merkez / Tokat</p>
+          <p>Telefon: <a class="text-link" href="tel:+903562221160">0 (356) 222 11 60</a></p>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Irmak%20Pide%20PLUS&amp;query_place_id=ChIJH0gLOwC5fUARp84a06q0-xA" target="_blank" rel="noopener noreferrer">Haritada göster ↗</a>
+          <a class="button secondary" href="https://www.instagram.com/irmakpideplus/" target="_blank" rel="noopener noreferrer">Instagram'da takip et ↗</a>
+        </div>
+        <div class="visit-map">
+          <div>
+            <div class="map-pin" aria-hidden="true">📍</div>
+            <strong>Irmak Pide Plus</strong>
+            <span>Dedeman Otel karşısı · Karşıyaka Merkez Camii yanı</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 Irmak Pide Plus</span>
+      <span>Afiyet olsun, yine bekleriz. 💚　<a class="text-link" href="admin.html">Kampanya yönetimi</a></span>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="campaigns.js"></script>
+</body>
+</html>
